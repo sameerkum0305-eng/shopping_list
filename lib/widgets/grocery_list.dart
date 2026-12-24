@@ -16,6 +16,8 @@ class GroceryList extends StatefulWidget {
 }
 
 class _GroceryListState extends State<GroceryList> {
+  var _isLoading = true;
+
   @override
   void initState() {
     super.initState();
@@ -50,6 +52,7 @@ class _GroceryListState extends State<GroceryList> {
     }
     setState(() {
       _groceryItems = _loadedItems;
+      _isLoading = false;
     });
   }
 
@@ -95,6 +98,9 @@ class _GroceryListState extends State<GroceryList> {
           )),
         ),
       );
+    }
+    if (_isLoading) {
+      content = const Center(child: CircularProgressIndicator());
     }
     // TODO: implement build
     return Scaffold(
