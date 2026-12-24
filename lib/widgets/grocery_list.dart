@@ -17,8 +17,7 @@ class GroceryList extends StatefulWidget {
 
 class _GroceryListState extends State<GroceryList> {
   var _isLoading = true;
-  String? _error = "";
-
+String? _error;
   @override
   void initState() {
     super.initState();
@@ -81,8 +80,8 @@ class _GroceryListState extends State<GroceryList> {
     });
     final url = Uri.https(
   'shopping-list-dd168-default-rtdb.firebaseio.com',
-      'shopping-list${item.id}.json',
-    );
+'shopping-list/${item.id}.json',    
+);
     var response = await http.delete(url);
     if (response.statusCode > 400) {
       setState(() {
