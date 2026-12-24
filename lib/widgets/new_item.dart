@@ -29,7 +29,7 @@ class _NewItemState extends State<NewItem> {
         _isSending = true;
       });
       final url = Uri.https(
-        'YOUR-FIREBASE-DATABASE-HOST',
+'shopping-list-dd168-default-rtdb.firebaseio.com',
         'shopping-list.json',
       );
       final response = await http.post(
