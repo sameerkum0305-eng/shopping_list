@@ -75,6 +75,11 @@ class _GroceryListState extends State<GroceryList> {
   }
 
   void _removeItem(GroceryItem item) {
+    final url = Uri.https(
+      'YOUR-FIREBASE-DATABASE-HOST',
+      'shopping-list${item.id}.json',
+    );
+    var response = http.delete(url);
     setState(() {
       _groceryItems.remove(item);
     });
